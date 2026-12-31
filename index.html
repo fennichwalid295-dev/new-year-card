@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027,sanfoura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#160204',
+                            900: '#240508',
+                            800: '#2b070a',
+                            700: '#3d0c11',
+                            600: '#5a1219',
+                        },
+                        parchment: '#f4efe6',
+                        cream: '#f7f2ea',
+                        gold: '#d4af37',
+                        'gold-light': '#f5df8d',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        vibes: ['"Great Vibes"', 'cursive'],
+                        caveat: ['"Caveat"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #240508;
+            color: #240508;
+            font-family: 'Cormorant Garamond', serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .burgundy-bg {
+            background-color: #3d0c11;
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 82% 82%, rgba(16, 2, 4, 0.72) 0%, transparent 55%);
+        }
+
+        .parchment-card {
+            background-color: #f4efe6;
+            background-image:
+                radial-gradient(rgba(145, 110, 70, 0.13) 1px, transparent 0),
+                linear-gradient(to bottom right, rgba(255, 255, 255, 0.55), rgba(208, 184, 148, 0.25));
+            background-size: 22px 22px, 100% 100%;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6), inset 0 0 42px rgba(155, 120, 78, 0.22);
+        }
+
+        .envelope-wrap {
+            perspective: 1200px;
+            cursor: pointer;
+        }
+        .envelope {
+            position: relative;
+            width: 310px;
+            height: 210px;
+            background: #521017;
+            border-radius: 8px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @media (min-width: 640px) {
+            .envelope {
+                width: 400px;
+                height: 265px;
+            }
+        }
+        .envelope:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 56%;
+            background: linear-gradient(180deg, #6d1620 0%, #4d0e15 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s;
+            z-index: 4;
+        }
+        .envelope-wrap.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-pocket-left {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: #5b121a;
+            clip-path: polygon(0 0, 50% 52%, 0 100%);
+            border-bottom-left-radius: 8px;
+        }
+        .envelope-pocket-right {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: #460b12;
+            clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+            border-bottom-right-radius: 8px;
+        }
+        .envelope-pocket-bottom {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(0deg, #35070c 0%, #5e131b 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-radius: 0 0 8px 8px;
+        }
+        .envelope-letter {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 10px;
+            height: 82%;
+            background: #f4efe6;
+            border-radius: 6px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+        }
+        .envelope-wrap.open .envelope-letter {
+            transform: translateY(-96px);
+        }
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            z-index: 5;
+            background: radial-gradient(circle at 30% 30%, #c82f3d 0%, #86141e 60%, #49070d 100%);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.55), inset 0 2px 5px rgba(255,200,200,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            border: 2px solid rgba(245, 223, 141, 0.35);
+        }
+        .envelope-wrap.open .wax-seal {
+            transform: translate(-50%, -50%) scale(0.65);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .nav-dot.active {
+            background-color: #d4af37;
+            transform: scale(1.35);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.85);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-slow {
+            animation: floatSlow 3.6s ease-in-out infinite;
+        }
+
+        .letter-18 {
+            line-height: 1.85;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body class="bg-burgundy-900 antialiased selection:bg-gold selection:text-burgundy-950">
+
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Top Music Pill -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-burgundy-950/85 backdrop-blur-md border border-gold/35 text-gold-light px-3.5 py-2 rounded-full shadow-xl">
+        <button id="music-btn" type="button" class="text-xs uppercase tracking-widest font-cormorant hover:text-gold transition-colors">
+            ♪ Play Music Box
+        </button>
+    </div>
+
+    <main class="relative z-10 w-full min-h-screen pb-24">
+        <!-- Page 1: Envelope & Live 2027 Countdown -->
+        <section id="page-1" class="page active burgundy-bg flex-col items-center justify-center px-4 py-14 text-center">
+            <p class="uppercase tracking-[0.35em] text-gold-light/85 text-xs mb-2">December 31, 2026 → 2027</p>
+            <h1 class="font-playfair text-gold text-5xl sm:text-6xl drop-shadow-lg">For Isra</h1>
+            <p class="font-cormorant italic text-parchment/80 text-xl mt-2 max-w-md">
+                Tap the wax seal to unseal a quiet midnight letter written only for you.
+            </p>
+
+            <div id="envelope-wrap" class="envelope-wrap my-10" role="button" tabindex="0" aria-label="Open New Year letter">
+                <div class="envelope">
+                    <div class="envelope-letter px-4">
+                        <span class="font-vibes text-burgundy-700 text-4xl">Happy New Year</span>
+                        <span class="uppercase tracking-[0.25em] text-burgundy-600 text-xs mt-1">2027 · Always ♥</span>
+                    </div>
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">
+                        <span class="font-vibes text-gold-light text-sm leading-tight">2027<br>♥</span>
+                    </div>
+                    <div class="envelope-pocket-left"></div>
+                    <div class="envelope-pocket-right"></div>
+                    <div class="envelope-pocket-bottom"></div>
+                </div>
+            </div>
+
+            <div class="bg-burgundy-950/75 border border-gold/30 rounded-2xl px-6 py-4 backdrop-blur-sm max-w-sm w-full">
+                <p class="uppercase tracking-[0.25em] text-gold-light/75 text-[11px] mb-2">Countdown to 2027</p>
+                <div id="countdown" class="font-playfair text-gold text-2xl sm:text-3xl tracking-wider">
+                    00d : 00h : 00m : 00s
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 2: 18-Line Letter -->
+        <section id="page-2" class="page burgundy-bg flex-col items-center justify-center px-4 py-14">
+            <div class="parchment-card max-w-2xl w-full rounded-2xl p-7 sm:p-12 border border-gold/30 relative">
+                <div class="flex items-center justify-between border-b border-burgundy-700/20 pb-4 mb-6">
+                    <span class="uppercase tracking-[0.25em] text-burgundy-700 text-xs">Midnight Dispatch</span>
+                    <span class="font-vibes text-burgundy-700 text-3xl">Isra</span>
+                </div>
+
+                <h2 class="font-playfair text-burgundy-800 text-3xl sm:text-4xl text-center mb-6">
+                    Eighteen Lines for a Brand-New Year
+                </h2>
+
+                <div class="letter-18 font-cormorant text-burgundy-950 space-y-0.5 text-left sm:text-center">
+                    <p>1. As the old year fades into quiet memory, my first gratitude is simply that you exist.</p>
+                    <p>2. You turned ordinary afternoons into stories I never want to stop replaying.</p>
+                    <p>3. Whenever the noise of the world grows heavy, your voice remains my calmest harbor.</p>
+                    <p>4. I admire the grace in your patience, the warmth in your laugh, and the strength you hide.</p>
+                    <p>5. Every promise 2027 holds feels lighter because I get to walk toward it beside you.</p>
+                    <p>6. May this new calendar bring you mornings without rush and evenings full of peace.</p>
+                    <p>7. May every dream you whispered in secret find patient soil and bloom in open light.</p>
+                    <p>8. I hope you forgive yourself for every tired day and celebrate every quiet victory.</p>
+                    <p>9. Even across miles or busy weeks, my loyalty stays anchored in the same place: you.</p>
+                    <p>10. I love the small details—the way your eyes linger, the way you care, the way you stay.</p>
+                    <p>11. Let us collect new songs, late-night talks, shared coffee, and unhurried road trips.</p>
+                    <p>12. Let us build a year where kindness is loud, doubts are small, and joy feels earned.</p>
+                    <p>13. If storms ever test your compass, remember you never have to navigate them alone.</p>
+                    <p>14. I will keep cheering for your growth, protecting your peace, and choosing your side.</p>
+                    <p>15. You are not just my favorite chapter of the past year; you are my favorite horizon.</p>
+                    <p>16. Here is to twelve new months of inside jokes, prouder smiles, and deeper trust.</p>
+                    <p>17. Whatever 2027 brings, my answer remains unchanged: always you, always us.</p>
+                    <p>18. Happy New Year, my love—may every second remind you how deeply you are adored.</p>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-burgundy-700/20 flex items-center justify-between">
+                    <span class="italic text-burgundy-700 text-sm">No photos needed—only truth.</span>
+                    <span class="font-vibes text-burgundy-700 text-3xl">Forever, Walid ♥</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: Interactive Keepsake Cards -->
+        <section id="page-3" class="page bg-cream flex-col items-center justify-center px-4 py-14">
+            <div class="max-w-3xl w-full text-center">
+                <p class="uppercase tracking-[0.3em] text-burgundy-600 text-xs mb-2">Interactive Keepsakes</p>
+                <h2 class="font-playfair text-burgundy-800 text-4xl sm:text-5xl mb-3">Tap a Seal to Reveal</h2>
+                <p class="font-cormorant italic text-burgundy-700 text-xl mb-8">
+                    Six small notes for the twelve months ahead.
+                </p>
+
+                <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left"></div>
+            </div>
+        </section>
+
+        <!-- Page 4: 2027 Wish & Constellation Canvas -->
+        <section id="page-4" class="page burgundy-bg flex-col items-center justify-center px-4 py-14 text-center">
+            <div class="max-w-xl w-full bg-burgundy-950/75 border border-gold/35 rounded-3xl p-7 sm:p-10 backdrop-blur-md shadow-2xl">
+                <p class="uppercase tracking-[0.3em] text-gold-light/80 text-xs mb-2">Midnight Lantern</p>
+                <h2 class="font-playfair text-gold text-3xl sm:text-4xl mb-3">Write a Wish for 2027</h2>
+                <p class="font-cormorant italic text-parchment/80 text-lg mb-5">
+                    Release a wish into the sky and trigger a golden firework burst.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <input id="wish-input" type="text" maxlength="120" placeholder="e.g. More travel, calm days, endless laughs..."
+                           class="flex-1 rounded-full bg-burgundy-900/90 border border-gold/40 px-5 py-3 text-parchment placeholder:text-parchment/45 focus:outline-none focus:border-gold font-cormorant text-lg">
+                    <button id="wish-btn" type="button" class="rounded-full bg-gold hover:bg-gold-light text-burgundy-950 font-semibold uppercase tracking-widest text-xs px-6 py-3 transition-all active:scale-95">
+                        Launch ✦
+                    </button>
+                </div>
+
+                <ul id="wish-list" class="space-y-2.5 text-left max-h-56 overflow-y-auto pr-1"></ul>
+            </div>
+        </section>
+
+        <!-- Page 5: Closing Blessing -->
+        <section id="page-5" class="page bg-cream flex-col items-center justify-center px-4 py-14 text-center">
+            <div class="max-w-xl w-full float-slow">
+                <div class="text-burgundy-700 text-6xl mb-4">✦ ♥ ✦</div>
+                <h2 class="font-playfair text-burgundy-800 text-4xl sm:text-5xl leading-tight">
+                    May 2027 find you softer, brighter, and always held.
+                </h2>
+                <p class="font-caveat text-burgundy-700 text-3xl sm:text-4xl mt-5">
+                    Every road leads back to you, Isra.
+                </p>
+
+                <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+                    <button id="burst-btn" type="button" class="rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-gold-light border border-gold/40 px-7 py-3 uppercase tracking-[0.2em] text-xs transition-all hover:scale-105">
+                        Celebrate Fireworks ✧
+                    </button>
+                    <button id="replay-btn" type="button" class="rounded-full bg-transparent hover:bg-burgundy-700/10 text-burgundy-800 border border-burgundy-800/40 px-7 py-3 uppercase tracking-[0.2em] text-xs transition-all">
+                        Read Again ↺
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4 bg-burgundy-950/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-gold/35 shadow-2xl">
+        <button id="prev-btn" type="button" class="text-gold-light/85 hover:text-gold text-xs uppercase tracking-widest">Prev</button>
+        <div class="flex items-center gap-2.5">
+            <button type="button" data-page="1" class="nav-dot active w-2.5 h-2.5 rounded-full bg-parchment/40 transition-all" aria-label="Page 1"></button>
+            <button type="button" data-page="2" class="nav-dot w-2.5 h-2.5 rounded-full bg-parchment/40 transition-all" aria-label="Page 2"></button>
+            <button type="button" data-page="3" class="nav-dot w-2.5 h-2.5 rounded-full bg-parchment/40 transition-all" aria-label="Page 3"></button>
+            <button type="button" data-page="4" class="nav-dot w-2.5 h-2.5 rounded-full bg-parchment/40 transition-all" aria-label="Page 4"></button>
+            <button type="button" data-page="5" class="nav-dot w-2.5 h-2.5 rounded-full bg-parchment/40 transition-all" aria-label="Page 5"></button>
+        </div>
+        <button id="next-btn" type="button" class="text-gold-light/85 hover:text-gold text-xs uppercase tracking-widest">Next</button>
+    </nav>
+
+    <script>
+        // Pages
+        const totalPages = 5;
+        let currentPage = 1;
+        const envelopeWrap = document.getElementById('envelope-wrap');
+
+        function goToPage(num) {
+            if (num < 1 || num > totalPages) return;
+            currentPage = num;
+            document.querySelectorAll('.page').forEach((sec, i) => sec.classList.toggle('active', i + 1 === num));
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => dot.classList.toggle('active', i + 1 === num));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (num === 5) spawnBurst(4);
+        }
+
+        envelopeWrap.addEventListener('click', () => {
+            envelopeWrap.classList.add('open');
+            setTimeout(() => goToPage(2), 1050);
+        });
+        envelopeWrap.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                envelopeWrap.click();
+            }
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => goToPage(currentPage - 1));
+        document.getElementById('next-btn').addEventListener('click', () => goToPage(currentPage + 1));
+        document.querySelectorAll('.nav-dot').forEach((dot) => {
+            dot.addEventListener('click', () => goToPage(Number(dot.dataset.page)));
+        });
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            envelopeWrap.classList.remove('open');
+            goToPage(1);
+        });
+
+        // Countdown to 2027
+        const targetDate = new Date('2027-01-01T00:00:00').getTime();
+        const countdownEl = document.getElementById('countdown');
+        function updateCountdown() {
+            const diff = Math.max(0, targetDate - Date.now());
+            const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            countdownEl.textContent = `${d}d : ${h}h : ${m}m : ${s}s`;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Keepsake Notes
+        const notes = [
+            { title: 'Promise I', text: 'I will always listen before I speak when your heart feels heavy.' },
+            { title: 'Promise II', text: 'Your small wins deserve the same applause as your biggest milestones.' },
+            { title: 'Promise III', text: 'Distance is only a coordinate; devotion is a daily choice.' },
+            { title: 'Promise IV', text: 'We will keep room for spontaneity, silliness, and slow Sundays.' },
+            { title: 'Promise V', text: 'When you doubt your brilliance, I will lend you my eyes.' },
+            { title: 'Promise VI', text: 'In every timeline of 2027, I am still rooting for us.' },
+        ];
+        const notesGrid = document.getElementById('notes-grid');
+        notes.forEach((n, idx) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'parchment-card rounded-2xl p-5 border border-burgundy-700/15 text-left transition-transform hover:-translate-y-1';
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <span class="uppercase tracking-[0.2em] text-burgundy-700 text-xs font-semibold">${n.title}</span>
+                    <span class="text-gold text-sm" data-badge>✦ Tap</span>
+                </div>
+                <p class="font-cormorant text-burgundy-900 text-lg opacity-25 blur-[2px] transition-all duration-300" data-text>${n.text}</p>
+            `;
+            card.addEventListener('click', () => {
+                const txt = card.querySelector('[data-text]');
+                const badge = card.querySelector('[data-badge]');
+                const revealed = txt.classList.toggle('opacity-100');
+                txt.classList.toggle('opacity-25', !revealed);
+                txt.classList.toggle('blur-[2px]', !revealed);
+                badge.textContent = revealed ? `♥ #${idx + 1}` : '✦ Tap';
+            });
+            notesGrid.appendChild(card);
+        });
+
+        // Wishes
+        const wishInput = document.getElementById('wish-input');
+        const wishList = document.getElementById('wish-list');
+        const savedWishes = JSON.parse(localStorage.getItem('isra_2027_wishes') || '["Healthy, peaceful mornings for Isra"]');
+
+        function renderWishes() {
+            wishList.innerHTML = '';
+            savedWishes.forEach((w) => {
+                const li = document.createElement('li');
+                li.className = 'bg-burgundy-900/80 border border-gold/25 rounded-xl px-4 py-2.5 text-parchment font-cormorant text-lg flex items-center gap-2';
+                li.innerHTML = `<span class="text-gold">✧</span><span>${w.replace(/</g, '&lt;')}</span>`;
+                wishList.appendChild(li);
+            });
+        }
+        renderWishes();
+
+        document.getElementById('wish-btn').addEventListener('click', () => {
+            const val = wishInput.value.trim();
+            if (!val) return;
+            savedWishes.unshift(val);
+            localStorage.setItem('isra_2027_wishes', JSON.stringify(savedWishes.slice(0, 20)));
+            wishInput.value = '';
+            renderWishes();
+            spawnBurst(3);
+        });
+
+        // Web Audio Music Box
+        let audioCtx = null;
+        let musicTimer = null;
+        let noteIdx = 0;
+        const notesFreq = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 880.00];
+        const musicBtn = document.getElementById('music-btn');
+
+        function playChime(freq) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.15);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (musicTimer) {
+                clearInterval(musicTimer);
+                musicTimer = null;
+                musicBtn.textContent = '♪ Play Music Box';
+            } else {
+                musicBtn.textContent = '❚❚ Pause Music Box';
+                playChime(notesFreq[noteIdx % notesFreq.length]);
+                musicTimer = setInterval(() => {
+                    noteIdx++;
+                    playChime(notesFreq[noteIdx % notesFreq.length]);
+                }, 620);
+            }
+        });
+
+        // Canvas Fireworks
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        const particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function spawnBurst(count = 2) {
+            for (let b = 0; b < count; b++) {
+                const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+                const cy = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
+                const palette = ['#f5df8d', '#d4af37', '#f4efe6', '#e06d79'];
+                const color = palette[Math.floor(Math.random() * palette.length)];
+                for (let i = 0; i < 28; i++) {
+                    const angle = (Math.PI * 2 * i) / 28;
+                    const speed = Math.random() * 3.2 + 1.2;
+                    particles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        color
+                    });
+                }
+            }
+        }
+        document.getElementById('burst-btn').addEventListener('click', () => spawnBurst(5));
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.alpha -= 0.016;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+    </script>
+</body>
+</html>
